@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Spendly 2.0 | Personal Finance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Spend<span>ly</span>
+        </div>
+
+        <nav>
+
+            <div class="nav-item active" onclick="showSection('dashboard', this)">
+                <span>🏠</span>
+                Dashboard
+            </div>
+
+            <div class="nav-item" onclick="showSection('transactions', this)">
+                <span>💳</span>
+                Transactions
+            </div>
+
+            <div class="nav-item" onclick="showSection('budget', this)">
+                <span>📊</span>
+                Budget
+            </div>
+
+            <div class="nav-item" onclick="showSection('goals', this)">
+                <span>🎯</span>
+                Savings Goals
+            </div>
+
+            <div class="nav-item" onclick="showSection('recurring', this)">
+                <span>🔄</span>
+                Recurring
+            </div>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="export-btn" onclick="exportCSV()">
+                📥 Export CSV
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="welcome">
+
+                <p class="small-title">PERSONAL FINANCE</p>
+
+                <h1>Good morning </h1>
+
+                <p>
+                    Take control of your money, one step at a time.
+                </p>
+
+            </div>
+
+            <div class="profile">
+                <span>👩🏻‍💻</span>
+                Bhavya
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="page-section active-section">
+
+            <!-- SUMMARY -->
+
+            <div class="summary-grid">
+
+                <div class="summary-card balance">
+
+                    <div class="card-top">
+                        <span class="card-label">Total Balance</span>
+                        <span class="mini-icon">💰</span>
+                    </div>
+
+                    <div class="amount" id="balance">
+                        ₹24,850
+                    </div>
+
+                    <div class="change">
+                        Available balance
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card income">
+
+                    <div class="card-top">
+                        <span class="card-label">Income</span>
+                        <span class="mini-icon">↗</span>
+                    </div>
+
+                    <div class="amount" id="income">
+                        ₹35,000
+                    </div>
+
+                    <div class="change">
+                        This month
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card expense">
+
+                    <div class="card-top">
+                        <span class="card-label">Expenses</span>
+                        <span class="mini-icon">↘</span>
+                    </div>
+
+                    <div class="amount" id="expenses">
+                        ₹10,150
+                    </div>
+
+                    <div class="change">
+                        This month
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card savings">
+
+                    <div class="card-top">
+                        <span class="card-label">Savings Rate</span>
+                        <span class="mini-icon">🌱</span>
+                    </div>
+
+                    <div class="amount" id="savingRate">
+                        71%
+                    </div>
+
+                    <div class="change">
+                        Great progress!
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTENT -->
+
+            <div class="content-grid">
+
+                <!-- TRANSACTIONS -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="section-label">ACTIVITY</p>
+                            <h2>Recent Transactions</h2>
+                        </div>
+
+                        <button class="primary-btn" onclick="openModal()">
+                            + Add
+                        </button>
+
+                    </div>
+
+                    <div id="transactionList">
+                        <!-- JS inserts transactions -->
+                    </div>
+
+                </div>
+
+
+                <!-- BUDGET -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="section-label">MONTHLY PLAN</p>
+                            <h2>Budget</h2>
+                        </div>
+
+                        <button class="text-btn"
+                            onclick="showSection('budget', document.querySelectorAll('.nav-item')[2])">
+                            View all
+                        </button>
+
+                    </div>
+
+
+                    <div class="budget-item">
+
+                        <div class="budget-info">
+                            <span>🍔 Food</span>
+                            <strong>₹3,600 / ₹5,000</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-bar progress-food"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="budget-item">
+
+                        <div class="budget-info">
+                            <span>🛍 Shopping</span>
+                            <strong>₹2,250 / ₹5,000</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-bar progress-shopping"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="budget-item">
+
+                        <div class="budget-info">
+                            <span>✈️ Travel</span>
+                            <strong>₹1,200 / ₹4,000</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-bar progress-travel"></div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <div class="quick-actions">
+
+                        <button class="quick-btn" onclick="openModal()">
+                            ➕ Add Expense
+                        </button>
+
+                        <button class="quick-btn" onclick="openIncomeModal()">
+                            💵 Add Income
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAVINGS -->
+
+            <div class="panel savings-panel">
+
+                <div class="savings-content">
+
+                    <div>
+
+                        <p class="section-label">SAVINGS GOAL</p>
+
+                        <h2>🎧 New Laptop</h2>
+
+                        <p class="muted">
+                            You're getting closer to your goal!
+                        </p>
+
+                    </div>
+
+                    <div class="goal-number">
+                        ₹42,000
+                        <span>/ ₹60,000</span>
+                    </div>
+
+                </div>
+
+                <div class="goal-progress">
+
+                    <div class="goal-fill"></div>
+
+                </div>
+
+                <div class="goal-footer">
+                    <span>70% completed</span>
+                    <span>₹18,000 remaining</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TRANSACTIONS ================= -->
+
+        <section id="transactions" class="page-section">
+
+            <div class="large-panel">
+
+                <div class="page-heading">
+
+                    <div>
+                        <p class="section-label">MONEY ACTIVITY</p>
+                        <h2>All Transactions</h2>
+                    </div>
+
+                    <button class="primary-btn" onclick="openModal()">
+                        + Add Transaction
+                    </button>
+
+                </div>
+
+                <div class="search-area">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="🔎 Search transactions..."
+                        oninput="searchTransactions()">
+
+                    <select id="filterCategory"
+                        onchange="searchTransactions()">
+
+                        <option value="all">All Categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Income">Income</option>
+
+                    </select>
+
+                </div>
+
+                <div id="allTransactions"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BUDGET ================= -->
+
+        <section id="budget" class="page-section">
+
+            <div class="large-panel">
+
+                <div class="page-heading">
+
+                    <div>
+                        <p class="section-label">SPENDING LIMITS</p>
+                        <h2>Monthly Budget</h2>
+                    </div>
+
+                    <button class="primary-btn"
+                        onclick="alert('Budget creator coming soon!')">
+                        + Create Budget
+                    </button>
+
+                </div>
+
+
+                <div class="budget-cards">
+
+                    <div class="budget-big-card">
+
+                        <span>🍔</span>
+
+                        <h3>Food</h3>
+
+                        <h2>₹3,600</h2>
+
+                        <p>of ₹5,000</p>
+
+                        <div class="progress">
+                            <div class="progress-bar progress-food"></div>
+                        </div>
+
+                        <small>72% used</small>
+
+                    </div>
+
+
+                    <div class="budget-big-card">
+
+                        <span>🛍</span>
+
+                        <h3>Shopping</h3>
+
+                        <h2>₹2,250</h2>
+
+                        <p>of ₹5,000</p>
+
+                        <div class="progress">
+                            <div class="progress-bar progress-shopping"></div>
+                        </div>
+
+                        <small>45% used</small>
+
+                    </div>
+
+
+                    <div class="budget-big-card">
+
+                        <span>✈️</span>
+
+                        <h3>Travel</h3>
+
+                        <h2>₹1,200</h2>
+
+                        <p>of ₹4,000</p>
+
+                        <div class="progress">
+                            <div class="progress-bar progress-travel"></div>
+                        </div>
+
+                        <small>30% used</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= GOALS ================= -->
+
+        <section id="goals" class="page-section">
+
+            <div class="large-panel">
+
+                <div class="page-heading">
+
+                    <div>
+                        <p class="section-label">FUTURE YOU</p>
+                        <h2>Savings Goals 🎯</h2>
+                    </div>
+
+                    <button class="primary-btn"
+                        onclick="alert('New goal creator coming soon!')">
+                        + New Goal
+                    </button>
+
+                </div>
+
+
+                <div class="goal-grid">
+
+                    <div class="goal-card">
+
+                        <div class="goal-emoji">🎧</div>
+
+                        <h3>New Laptop</h3>
+
+                        <p>₹42,000 saved of ₹60,000</p>
+
+                        <div class="goal-progress">
+                            <div class="goal-fill"></div>
+                        </div>
+
+                        <strong>70%</strong>
+
+                    </div>
+
+
+                    <div class="goal-card">
+
+                        <div class="goal-emoji">✈️</div>
+
+                        <h3>Dream Vacation</h3>
+
+                        <p>₹18,000 saved of ₹50,000</p>
+
+                        <div class="goal-progress">
+                            <div class="goal-fill vacation"></div>
+                        </div>
+
+                        <strong>36%</strong>
+
+                    </div>
+
+
+                    <div class="goal-card">
+
+                        <div class="goal-emoji">🚗</div>
+
+                        <h3>Emergency Fund</h3>
+
+                        <p>₹25,000 saved of ₹1,00,000</p>
+
+                        <div class="goal-progress">
+                            <div class="goal-fill emergency"></div>
+                        </div>
+
+                        <strong>25%</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RECURRING ================= -->
+
+        <section id="recurring" class="page-section">
+
+            <div class="large-panel">
+
+                <div class="page-heading">
+
+                    <div>
+                        <p class="section-label">AUTOMATIC PAYMENTS</p>
+                        <h2>Recurring Payments 🔄</h2>
+                    </div>
+
+                    <button class="primary-btn"
+                        onclick="alert('Recurring payment added!')">
+                        + Add Payment
+                    </button>
+
+                </div>
+
+
+                <div class="recurring-list">
+
+                    <div class="recurring-card">
+
+                        <div class="recurring-icon">🎬</div>
+
+                        <div>
+                            <h3>Netflix</h3>
+                            <p>Every month · 15th</p>
+                        </div>
+
+                        <strong>₹649</strong>
+
+                    </div>
+
+
+                    <div class="recurring-card">
+
+                        <div class="recurring-icon">🎵</div>
+
+                        <div>
+                            <h3>Spotify</h3>
+                            <p>Every month · 21st</p>
+                        </div>
+
+                        <strong>₹119</strong>
+
+                    </div>
+
+
+                    <div class="recurring-card">
+
+                        <div class="recurring-icon">📱</div>
+
+                        <div>
+                            <h3>Mobile Recharge</h3>
+                            <p>Every month · 5th</p>
+                        </div>
+
+                        <strong>₹599</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ADD TRANSACTION MODAL -->
+
+    <div class="modal" id="transactionModal">
+
+        <div class="modal-box">
+
+            <button class="close-btn" onclick="closeModal()">×</button>
+
+            <p class="section-label">NEW TRANSACTION</p>
+
+            <h2>Add Transaction</h2>
+
+            <form id="transactionForm">
+
+                <input
+                    type="text"
+                    id="transactionName"
+                    placeholder="Transaction name"
+                    required>
+
+                <input
+                    type="number"
+                    id="transactionAmount"
+                    placeholder="Amount ₹"
+                    required>
+
+                <select id="transactionType">
+
+                    <option value="expense">
+                        Expense
+                    </option>
+
+                    <option value="income">
+                        Income
+                    </option>
+
+                </select>
+
+                <select id="transactionCategory">
+
+                    <option value="Food">🍔 Food</option>
+                    <option value="Shopping">🛍 Shopping</option>
+                    <option value="Travel">✈️ Travel</option>
+                    <option value="Bills">📱 Bills</option>
+                    <option value="Income">💵 Income</option>
+
+                </select>
+
+                <input
+                    type="date"
+                    id="transactionDate"
+                    required>
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="closeModal()">
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn">
+                        Add Transaction
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
